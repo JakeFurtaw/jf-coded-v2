@@ -26,7 +26,7 @@ export function FeaturedProjectCard({ project, index }: { project: Project; inde
       <Card className="glass flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 transition-all duration-300 touch-manipulation group-hover:border-cyan-400/40 group-hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] active:scale-[0.985] active:border-cyan-400/30">
         <div
           className={cn(
-            "relative flex items-center justify-center overflow-hidden border-b border-white/10 bg-gradient-to-br from-cyan-900/50 to-purple-900/40",
+            "relative isolate flex items-center justify-center overflow-hidden border-b border-white/10 bg-gradient-to-br from-cyan-900/50 to-purple-900/40",
             large ? "h-64 md:h-auto md:min-h-[400px] md:flex-1" : "h-52",
           )}
         >
@@ -40,6 +40,8 @@ export function FeaturedProjectCard({ project, index }: { project: Project; inde
                 preload={index === 0}
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
+              {/* Screen-blended accent tint: lifts near-black screenshot covers into the palette; pure-white covers stay white. */}
+              <div aria-hidden className="pointer-events-none absolute inset-0 mix-blend-screen bg-gradient-to-br from-cyan-500/25 to-purple-500/25" />
               <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/10 to-black/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             </>
           ) : (

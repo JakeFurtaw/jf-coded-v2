@@ -57,7 +57,7 @@ export function ProjectCard({
           flashing ? "border-cyan-400/70 ring-2 ring-cyan-400/40" : highlighted ? "border-cyan-400/40" : "border-white/10",
         )}
       >
-        <div className="relative flex h-48 items-center justify-center overflow-hidden border-b border-white/10 bg-gradient-to-br from-cyan-900/50 to-purple-900/50">
+        <div className="relative isolate flex h-48 items-center justify-center overflow-hidden border-b border-white/10 bg-gradient-to-br from-cyan-900/50 to-purple-900/50">
           {cover ? (
             <>
               <Image
@@ -69,6 +69,8 @@ export function ProjectCard({
                 preload={priority}
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
+              {/* Screen-blended accent tint: lifts near-black screenshot covers into the palette; pure-white covers stay white. */}
+              <div aria-hidden className="pointer-events-none absolute inset-0 mix-blend-screen bg-gradient-to-br from-cyan-500/25 to-purple-500/25" />
               <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/10 to-black/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             </>
           ) : (
