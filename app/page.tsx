@@ -6,7 +6,7 @@ import { ArrowRight, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import MagneticButton from "@/components/ui/magnetic-button";
 import { FeaturedProjectCard } from "@/components/projects/featured-project-card";
-import { getFeaturedProjects } from "@/lib/projects";
+import { allProjects, getFeaturedProjects } from "@/lib/projects";
 import { SITE_TAGLINE, SOCIALS } from "@/lib/site";
 
 const socialIconClass =
@@ -14,12 +14,12 @@ const socialIconClass =
 
 /**
  * Homepage credibility strip. Every figure is backed by a source; update them here.
- * - 460+: Cloak AI test suite (204 Python + ~260 TypeScript tests)
+ * - AI/ML systems built: derived from allProjects category counts in lib/projects.ts
  * - 25+: Chat RAG GitHub stars (26 as of Nov 2026)
  * - 3+ yrs: building with LLMs since Aug 2023
  */
 const credibility = [
-  { value: "460+", label: "Automated tests on Cloak AI" },
+  { value: String(allProjects.filter((p) => p.category === "AI/ML").length), label: "AI/ML systems built" },
   { value: "25+", label: "GitHub stars on Chat RAG" },
   { value: "3+ yrs", label: "Shipping LLM systems" },
 ];
