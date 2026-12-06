@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored static game bundle; linted in its own repo, not here.
+    "public/game/**",
   ]),
 ]);
 

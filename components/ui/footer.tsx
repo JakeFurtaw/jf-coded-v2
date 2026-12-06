@@ -5,6 +5,7 @@ import { AUTHOR, EMAIL, RESUME_FILENAME, RESUME_PATH, ROLE, SITE_NAME, SOCIALS }
 const footerLinks = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
+  { href: "/game", label: "Game" },
   { href: "/resume", label: "Resume" },
   { href: "/contact", label: "Contact" },
 ];

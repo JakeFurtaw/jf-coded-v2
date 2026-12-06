@@ -146,6 +146,32 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      {/* Neural Net Worth teaser */}
+      <div className="relative z-10 max-w-6xl mx-auto px-6 pt-12 pb-28 border-t border-white/10">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className="glass rounded-3xl border border-white/10 p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6"
+        >
+          <div className="max-w-2xl">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter mb-2">Neural Net Worth</h2>
+            <p className="text-white/60">
+              An idle game about getting rich off AI: start with one spam filter, hire agents to run
+              your ventures, and retrain everything you ever earned into weights. Vanilla JavaScript,
+              zero dependencies, synthesized audio, saves locally.
+            </p>
+          </div>
+          <Button
+            asChild
+            className="whitespace-nowrap font-medium tracking-tight active:scale-[0.985] transition-all"
+          >
+            <Link href="/game">Play Neural Net Worth →</Link>
+          </Button>
+        </motion.div>
+      </div>
     </div>
   );
 }

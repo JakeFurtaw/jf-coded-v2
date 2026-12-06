@@ -556,6 +556,17 @@ export const allProjects: Project[] = [
       impact: "Served accurate campus information to 15,000+ students, won $1,000 in the Towson StartUp Pitch Competition, and earned our team a spot in the Towson StartUp summer accelerator program. This was the project that taught me how to take RAG from a notebook to something people actually used.",
     },
   },
+  {
+    id: 14,
+    title: "Neural Net Worth",
+    description: "A dependency-free idle game about compounding your way to superintelligence: run ventures, automate them with agents, and retrain everything you ever earned into weights.",
+    longDescription: "Neural Net Worth is an idle game about getting rich off AI, written in vanilla JavaScript with no framework and no build step. Ventures earn money each time a run finishes; agents automate them, including while the game is closed. Boosts unlock at ownership thresholds, upgrades multiply profit until the next retrain, and retraining converts lifetime earnings into weights that permanently lift all profit. Late-game research trades a full paradigm reset for breakthroughs that buy automation and repeatable multipliers, and General intelligence ends the run. Active play has its own rhythm: hype waves and lucky seeds land on timers, audio is synthesized with the Web Audio API, and every state lives in localStorage.",
+    category: "Web",
+    technologies: ["JavaScript", "Web Audio API", "localStorage"],
+    github: "https://github.com/JakeFurtaw/neural-net-worth",
+    live: "https://www.jfcoded.com/game",
+    dateInfo: { label: "Built in", value: "Nov 2026" },
+  },
 ];
 
 // Curated featured projects for the homepage (order matters)

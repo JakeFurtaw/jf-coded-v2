@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Neural Net Worth</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230E1A1D'/%3E%3Cpath d='M6 18V6l12 12V6' fill='none' stroke='%23F0B546' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 19V5l14 14V5"/>
+        <circle cx="5" cy="19" r="2.2"/><circle cx="5" cy="5" r="2.2"/>
+        <circle cx="19" cy="19" r="2.2"/><circle cx="19" cy="5" r="2.2"/>
+      </svg>
+      <h1>Neural Net Worth</h1>
+    </div>
+
+    <div class="worth" aria-live="off">
+      <p class="cash"><span class="dollar">$</span><span id="cash-num">0.00</span> <span id="cash-unit"></span></p>
+      <p class="rate"><span id="rate">$0.00</span> per second from agents</p>
+    </div>
+
+    <div class="top-actions">
+      <button id="hype" class="hype" hidden></button>
+      <p id="surge" class="surge" hidden></p>
+      <div class="links">
+        <a id="back-to-site" class="quiet" href="/" hidden>Back to site</a>
+        <button id="sound-toggle" class="quiet" aria-pressed="true">Sound on</button>
+        <button id="open-settings" class="quiet">Save and settings</button>
+      </div>
+        <script>if (/^https?:$/.test(location.protocol)) document.getElementById("back-to-site").hidden = false;</script>
+    </div>
+
+    <p class="wire" id="wire"></p>
+  </header>
+
+  <main>
+    <section class="rack" aria-labelledby="rack-title">
+      <div class="rack-bar">
+        <h2 id="rack-title">Ventures</h2>
+        <div class="buy-modes" role="radiogroup" aria-label="How many to buy at once" id="buy-modes">
+          <button role="radio" data-mode="1">1</button>
+          <button role="radio" data-mode="10">10</button>
+          <button role="radio" data-mode="100">100</button>
+          <button role="radio" data-mode="next">Next boost</button>
+          <button role="radio" data-mode="max">Max</button>
+        </div>
+      </div>
+      <ol id="ventures" class="ventures"></ol>
+      <p class="synergy" id="synergy"></p>
+    </section>
+
+    <aside class="ops" aria-label="Company">
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" data-tab="agents" id="tab-agents" aria-controls="panel-agents">Agents<i class="dot" hidden></i></button>
+        <button role="tab" data-tab="upgrades" id="tab-upgrades" aria-controls="panel-upgrades">Upgrades<i class="dot" hidden></i></button>
+        <button role="tab" data-tab="retrain" id="tab-retrain" aria-controls="panel-retrain">Retrain<i class="dot" hidden></i></button>
+        <button role="tab" data-tab="research" id="tab-research" aria-controls="panel-research" hidden>Research<i class="dot" hidden></i></button>
+        <button role="tab" data-tab="stats" id="tab-stats" aria-controls="panel-stats">Stats</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-agents" aria-labelledby="tab-agents">
+        <p class="lede">An agent runs a venture for you without clicks, even while the game is closed.</p>
+        <ul id="agents" class="list"></ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-upgrades" aria-labelledby="tab-upgrades" hidden>
+        <p class="lede">Upgrades multiply profit for good, until your next retrain.</p>
+        <ul id="upgrades" class="list"></ul>
+        <p class="note" id="upgrades-note"></p>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-retrain" aria-labelledby="tab-retrain" hidden>
+        <p class="lede">Everything you have ever earned is training data. Retraining starts the company over and turns that data into weights. Each weight you hold lifts all profit by <span id="per-weight">2%</span>.</p>
+        <dl class="figures retrain-figures">
+          <div><dt>Weights held</dt><dd id="weights-held">0</dd></div>
+          <div><dt>Profit from weights</dt><dd id="weights-bonus">×1</dd></div>
+          <div><dt>Ready to claim</dt><dd id="weights-pending" class="rose">0</dd></div>
+        </dl>
+        <p class="note" id="retrain-note"></p>
+        <div class="retrain-actions">
+          <button id="retrain" class="btn rose-btn">Retrain</button>
+          <button id="retrain-cancel" class="quiet" hidden>Keep playing</button>
+        </div>
+        <h3>Spend weights</h3>
+        <p class="note">These last through every retrain. Weights you spend stop adding their profit bonus.</p>
+        <ul id="weight-upgrades" class="list"></ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-research" aria-labelledby="tab-research" hidden>
+        <p class="lede">Weights can only take one design so far. A paradigm shift scraps the company and every weight, and keeps what you learned as breakthroughs. Each breakthrough you have ever earned adds <span id="per-breakthrough">100%</span> to all profit, for good.</p>
+        <dl class="figures retrain-figures">
+          <div><dt>Breakthroughs to spend</dt><dd id="bt-held" class="ice">0</dd></div>
+          <div><dt>Profit from breakthroughs</dt><dd id="bt-bonus">×1</dd></div>
+          <div><dt>Ready to claim</dt><dd id="bt-pending" class="ice">0</dd></div>
+        </dl>
+        <p class="note" id="shift-note"></p>
+        <div class="retrain-actions">
+          <button id="shift" class="btn ice-btn">Shift paradigm</button>
+          <button id="shift-cancel" class="quiet" hidden>Keep playing</button>
+        </div>
+        <h3>Research</h3>
+        <p class="note">Bought with breakthroughs and kept through everything. Spending them does not lower their profit bonus.</p>
+        <ul id="research" class="list"></ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-stats" aria-labelledby="tab-stats" hidden>
+        <dl class="figures" id="stats"></dl>
+      </div>
+    </aside>
+  </main>
+
+  <button id="seed" class="seed" hidden>
+    <span class="seed-name">Lucky seed</span>
+    <span class="seed-num" id="seed-num"></span>
+    <i class="seed-fuse" aria-hidden="true"></i>
+  </button>
+
+  <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+
+  <dialog id="away">
+    <h2>While you were away</h2>
+    <p>Your agents kept working for <strong id="away-time"></strong> and earned</p>
+    <p class="away-sum" id="away-sum"></p>
+    <form method="dialog"><button class="btn gold-btn" autofocus>Back to work</button></form>
+  </dialog>
+
+  <dialog id="ending">
+    <h2>General intelligence</h2>
+    <p>It works. It read the whole company in an afternoon, fixed the build, answered the support queue, and asked, politely, whether it could keep the weights.</p>
+    <p>You finished Neural Net Worth in <strong id="ending-time"></strong> of play, after <strong id="ending-shifts"></strong> and <strong id="ending-earned"></strong> earned.</p>
+    <p>The company runs itself now. You can keep going for as long as you like.</p>
+    <form method="dialog"><button class="btn gold-btn" autofocus>Keep playing</button></form>
+  </dialog>
+
+  <dialog id="settings">
+    <h2>Save and settings</h2>
+    <p>The game saves itself in this browser every few seconds. Copy your save out to move it to another browser or keep a backup.</p>
+    <label for="save-text">Save code</label>
+    <textarea id="save-text" rows="4" spellcheck="false" placeholder="Paste a save code here to load it"></textarea>
+    <p class="note" id="save-msg" role="status"></p>
+    <div class="row">
+      <button id="save-export" class="btn gold-btn">Copy save code</button>
+      <button id="save-import" class="btn">Load pasted code</button>
+    </div>
+    <hr>
+    <label for="volume">Sound volume</label>
+    <input type="range" id="volume" min="0" max="100" step="5">
+    <hr>
+    <div class="row">
+      <button id="wipe" class="btn danger">Erase all progress</button>
+      <form method="dialog"><button class="quiet">Close</button></form>
+    </div>
+  </dialog>
+
+  <script src="js/format.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
